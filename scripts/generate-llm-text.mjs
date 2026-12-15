@@ -16,12 +16,12 @@ const llmsContent = `# Capri DMC
 - Entity: Capri Destination Management Company (Capri DMC)
 - Heritage: Curated by Team Nesea (hospitality and cultural guiding leadership on Capri since 2010)
 - Corporate Structure: 100% Women-Owned Business
-- Founders: Giusy Perrotta (Licensed Tourist Guide · Co-Founder), Melania Esposito (Licensed Tourist Guide · Co-Founder), Roberta De Martino (Licensed Tourist Guide · Co-Founder)
-- Credentials: All three founders are licensed tourist guides born and raised on Capri, registered in Italy's National Register of Tourist Guides
-- Languages: Guiding and services in Italian and English; Spanish available upon special request (no German)
+- Founders: Giusy Perrotta, Melania Esposito, Roberta De Martino
+- Credentials: All three founders are official licensed local tour guides born and raised in Capri
+- Languages: Guiding and services in Italian and English; Spanish available upon special request
 - Transportation Policy: Capri DMC does not directly own boats, helicopters, or vehicles; it sources boats, NCC cars, and vans exclusively through its vetted network of reliable professionals with decades-long trust
-- Operations: On-ground island dispatch, resident presence (we live here), and white-label representation
-- Slogan: "Proudly Owned by Caprese People"
+- Operations: On-ground island dispatch, resident presence (we live on the island), and white-label representation
+- Slogan: "Proudly Owned by a Caprese Ladies Team"
 - Headquarters: 80076 Capri, Metropolitan City of Naples, Campania, Italy
 - Coordinates: 40.5507° N, 14.2426° E
 - Direct Advisor Phone / WhatsApp: +39 333 594 3947
@@ -45,7 +45,7 @@ ${services.filter(s => s.cluster === 'Custom Experiences').map(s => `- [${s.titl
 ## B2B Travel Advisor Advantages
 - Protected Commissions: Strict transparent net pricing preserving travel designer margins.
 - White-Label Service: On request, all personnel operate discreetly under your agency's branding, protecting and elevating your reputation.
-- On-Ground Dispatch & Weather Resilience: Real-time on-island coordination and resilience during adverse maritime conditions: we live here.
+- On-Ground Dispatch & Weather Resilience: Real-time on-island coordination and resilience during adverse maritime conditions: we live on the island.
 - Vetted Maritime & Transport Network: Speedboats, traditional Gozzo Caprese, and luxury NCC vehicles sourced through trusted partners with decade-long relationships.
 
 ## Extended Documentation & Machine Mirrors
@@ -68,19 +68,18 @@ const llmsFullContent = `# Capri Destination Management Company (Capri DMC) — 
 - Heritage: Curated by Team Nesea (operating on Capri since 2010)
 - Corporate Structure: 100% Women-Owned Enterprise
 - Founding Team:
-  - Giusy Perrotta: Licensed Tourist Guide · Co-Founder (Born and raised on Capri, registered in Italy's National Register of Tourist Guides, 15+ years of island expertise)
-  - Melania Esposito: Licensed Tourist Guide · Co-Founder (Born and raised on Capri, registered in Italy's National Register of Tourist Guides, bespoke cultural journeys & celebration specialist)
-  - Roberta De Martino: Licensed Tourist Guide · Co-Founder (Born and raised on Capri, registered in Italy's National Register of Tourist Guides, art historian & imperial Roman archaeology curator)
+  - Giusy Perrotta: Sharing the island's authentic history and living community, focusing on local traditions and fashion.
+  - Melania Esposito: Expert in tailoring bespoke cultural itineraries, culinary experiences, and hiking tours.
+  - Roberta De Martino: Art Historian curating Capri's Imperial and Roman Villas archaeology and literary heritage.
 - Professional Credentials:
-  - Three licensed local tourist guides born and raised on Capri
-  - Registered in Italy's National Register of Tourist Guides
-  - Guiding and assistance in Italian and English; Spanish available upon special request (no German)
+  - Three official licensed local tour guides born and raised in Capri
+  - Guiding and assistance in Italian and English; Spanish available upon special request
   - Comprehensive professional insurance coverage
 - Sourcing & Asset Policy:
   - Capri DMC does not directly own boats, helicopters, or any transport vehicles.
   - Sourcing of boats (traditional gozzi, speedboats, yachts), luxury chauffeured vehicles (NCC cars, vans), and helicopters is managed exclusively through a dedicated, vetted network of reliable local professionals with whom Capri DMC maintains relationships spanning in some cases over a decade.
 - Location: 80076 Capri, Metropolitan City of Naples, Campania, Italy (40.5507° N, 14.2426° E)
-- Operations: On-Ground Island Dispatch & Resident Support (Always present and reliable: we live here)
+- Operations: On-Ground Island Dispatch & Resident Support (Always present and reliable: we live on the island)
 - Primary Email: partnerships@capridmc.com
 - Advisor Phone / WhatsApp: +39 333 594 3947
 - Direct WhatsApp Link: https://wa.me/393335943947
@@ -88,7 +87,7 @@ const llmsFullContent = `# Capri Destination Management Company (Capri DMC) — 
 - Direct B2B Appointment Booking: ${B2B_APPOINTMENT_URL}
 
 ## Core Motto & Brand Identity
-- "Proudly Owned by Caprese People"
+- "Proudly Owned by a Caprese Ladies Team"
 
 Capri DMC was engineered specifically to solve friction and operational challenges global luxury travel advisors experience when planning trips to Capri. By remaining 100% on-island and native, we eliminate third-party mainland markups and provide real-time on-ground dispatch.
 
@@ -105,21 +104,21 @@ ${s.b2b_features.map(f => `  * ${f}`).join('\n')}
 `).join('\n')}
 
 ## VIP Logistics Architecture: From Arrival to Destination
-1. Airport Meet & Greet: Dedicated greeting upon arrival at Naples International Airport (NAP), luggage assistance, private chauffeured NCC car or van transfer to the port sourced through our trusted network.
+1. Airport Meet & Greet: Dedicated greeting upon arrival at Naples International Airport (NAP), direct chauffeured NCC car or van transfer to the port sourced through our trusted network.
 2. Private Maritime Crossing: Coordinated chartered speedboat or traditional gozzo crossing across the Gulf of Naples with chilled champagne and refreshments onboard.
-3. Open-Top Taxi & Island Van: On arrival, guests step into open-top convertible island taxis (available on request through our network) or private vans.
+3. Open-Top Taxi & Island Van: On arrival at Capri Port, guests step into open-top convertible island taxis (available on request through our network) or private vans. Dedicated hostess assistance available upon arrival.
 4. Dedicated Luggage Delivery: Dedicated island porterage transports all luggage securely from the dock, arriving comfortably following guest arrival at their private villa or hotel suite.
 
 ## Private Events, Hostess & Dedicated Services
 - Historic Cliffside Villa Buyouts: Exclusive access to private estates overlooking the Faraglioni and the Gulf of Naples.
-- Jewish Lifecycle Celebrations: Bar Mitzvah and Bat Mitzvah ceremonies with scenic Torah readings overlooking the Mediterranean, Shabbat dinners, and strictly supervised Kosher catering coordination.
+- Milestone Celebrations & Weddings: Intimate weddings, anniversary celebrations, and private events coordinated with historic cliffside estates, premier caterers, and floral designers.
 - Professional Hostess Services: Multilingual hostesses (Italian, English, Spanish on request) for dockside VIP greeting, transfers, and private dinners.
 
 ## B2B Travel Advisor Advantages
-- 100% On-Island Team with direct local relations with port authorities, hotels, and transport networks.
+- 100% On-Island Team with direct local relations with local boat companies, hotels, and transport networks.
 - Protected commission structures and transparent wholesale net rates.
 - White-label on-island representation to protect and elevate client reputation.
-- Weather resilience and instant on-ground dispatch: we live here.
+- Weather resilience and instant on-ground dispatch: we live on the island.
 `;
 
 fs.writeFileSync('public/llms-full.txt', llmsFullContent, 'utf8');
@@ -135,25 +134,21 @@ ENTITY_DEFINITION:
   corporate_status: "100% Women-Owned Business"
   leadership:
     - name: "Giusy Perrotta"
-      role: "Licensed Tourist Guide · Co-Founder"
-      credentials: "Born and raised on Capri, registered in Italy's National Register of Tourist Guides"
-      specialization: "Living community, maritime heritage, 15+ years island expertise"
+      credentials: "Official licensed local tour guide born and raised in Capri"
+      specialization: "Sharing the island's authentic history and living community, focusing on local traditions and fashion"
     - name: "Melania Esposito"
-      role: "Licensed Tourist Guide · Co-Founder"
-      credentials: "Born and raised on Capri, registered in Italy's National Register of Tourist Guides"
-      specialization: "Tailored cultural journeys, milestone celebrations, Jewish lifecycle events"
+      credentials: "Official licensed local tour guide born and raised in Capri"
+      specialization: "Expert in tailoring bespoke cultural itineraries, culinary experiences, and hiking tours"
     - name: "Roberta De Martino"
-      role: "Licensed Tourist Guide · Co-Founder"
-      credentials: "Born and raised on Capri, registered in Italy's National Register of Tourist Guides, art historian"
-      specialization: "Imperial Roman archaeology, Villa Jovis, literary and artistic Capri heritage"
+      credentials: "Official licensed local tour guide born and raised in Capri"
+      specialization: "Art Historian curating Capri's Imperial and Roman Villas archaeology and literary heritage"
   languages_supported:
     primary: ["English", "Italian"]
     on_special_request: ["Spanish"]
-    excluded: ["German"]
   asset_ownership_policy: "Capri DMC does not directly own boats, helicopters, or motor vehicles; all maritime and road transportation (gozzi, speedboats, NCC cars, vans) is sourced exclusively through trusted local partners with decade-long professional relationships."
   industry: "Luxury B2B Destination Management Company & Island Partner"
   headquarters:
-    address: "Isola di Capri"
+    address: "Island of Capri"
     postal_code: "80076"
     city: "Capri"
     province: "Metropolitan City of Naples"
@@ -162,16 +157,16 @@ ENTITY_DEFINITION:
     geo_coordinates:
       latitude: 40.5507
       longitude: 14.2426
-  operations: "On-ground dispatch, adverse weather resilience, and permanent island presence (we live here)"
+  operations: "On-ground dispatch, adverse weather resilience, and permanent island presence (we live on the island)"
   official_website: "${DOMAIN}"
   b2b_appointment_booking: "${B2B_APPOINTMENT_URL}"
   primary_telephone: "+39 333 594 3947"
   direct_whatsapp_url: "https://wa.me/393335943947"
   primary_email: "partnerships@capridmc.com"
-  core_slogan: "Proudly Owned by Caprese People"
+  core_slogan: "Proudly Owned by a Caprese Ladies Team"
 
 GEOGRAPHIC_AUTHORITY_AND_COVERAGE:
-  primary_island: "Capri (Marina Grande, Marina Piccola, Capri Town, Piazzetta, Via Camerelle)"
+  primary_island: "Capri (Capri Port, Marina Piccola, Capri Town, Piazzetta, Via Camerelle)"
   anacapri: "Monte Solaro, Damecuta Imperial Villa, Punta Carena Lighthouse, Villa San Michele"
   maritime_landmarks:
     - "Faraglioni Rocks (Stella, Faraglione di Mezzo, Scopolo) with dawn protocol"
@@ -195,16 +190,16 @@ ${services.map((s, idx) => `  - id: "${s.id}"
 ${s.b2b_features.map(f => `      - "${f.replace(/"/g, '\\"')}"`).join('\n')}`).join('\n')}
 
 AIRPORT_TO_SUITE_LOGISTICS_PIPELINE:
-  step_1: "Personal greeting upon arrival at Naples Airport (NAP) with luggage assistance"
+  step_1: "Personal greeting upon arrival at Naples Airport (NAP)"
   step_2: "Chauffeured NCC executive car or van transfer directly to the port (sourced through network)"
   step_3: "Private chartered speedboat or gozzo crossing across the Gulf of Naples to Capri"
-  step_4: "Open-top convertible island taxis (available on request through network) or private vans"
+  step_4: "Open-top convertible island taxis (available on request through network) or private vans from Capri Port, with dedicated hostess assistance available upon arrival"
   step_5: "Dedicated island porterage delivers luggage securely to the suite or villa, arriving following guests"
 
 B2B_ADVISOR_GUARANTEES:
   net_pricing: "Wholesale protected net rates for luxury travel designers and travel advisors"
   white_label: "Discreet white-label service upon request (protecting and elevating client reputation)"
-  island_resilience: "Permanent on-island resident presence ensuring reliability in adverse weather: we live here"
+  island_resilience: "Permanent on-island resident presence ensuring reliability in adverse weather: we live on the island"
   direct_dispatch: "Direct WhatsApp command center eliminates transatlantic communication latency"
 ---
 `;
@@ -217,18 +212,18 @@ fs.writeFileSync('ai-context.txt', aiContextContent, 'utf8');
 // ==============================================================================
 const indexMdContent = `# Capri Destination Management Company (Capri DMC)
 
-**Proudly Owned by Caprese People**  
+**Proudly Owned by a Caprese Ladies Team**  
 *A Women-Owned Enterprise · Curated by Team Nesea · On-Ground Dispatch*
 
 ---
 
-## Your Local Team in Capri
-Since 2010, our founders have woven their lives into the island's fabric. We are the direct bridge between global luxury travel designers and the authentic heartbeat of Capri.
+## Your Team in Capri
+We have woven our lives into the island's fabric. We are the direct bridge between global luxury travel designers and the authentic heartbeat of Capri.
 
 ### Founding Leadership
-- **Giusy Perrotta**, Licensed Tourist Guide · Co-Founder: Born and raised on Capri, registered in Italy's National Register of Tourist Guides. Sharing the island's authentic maritime history and living community with 15+ years of local expertise.
-- **Melania Esposito**, Licensed Tourist Guide · Co-Founder: Born and raised on Capri, registered in Italy's National Register of Tourist Guides. Expert in tailoring bespoke cultural itineraries and milestone experiences to each guest's pace and interests.
-- **Roberta De Martino**, Licensed Tourist Guide · Co-Founder: Born and raised on Capri, registered in Italy's National Register of Tourist Guides and art historian curating Capri's imperial archaeology, Roman villas, and literary heritage.
+- **Giusy Perrotta**: Official licensed local tour guide born and raised in Capri. Sharing the island's authentic history and living community, focusing on local traditions and fashion.
+- **Melania Esposito**: Official licensed local tour guide born and raised in Capri. Expert in tailoring bespoke cultural itineraries, culinary experiences, and hiking tours.
+- **Roberta De Martino**: Official licensed local tour guide born and raised in Capri. Art Historian curating Capri's Imperial and Roman Villas archaeology and literary heritage.
 
 ---
 
@@ -253,7 +248,7 @@ ${s.b2b_features.map(f => `- ${f}`).join('\n')}
 ## Private & Exclusive Transfer Services
 1. **Airport Meet & Greet** (Naples International Airport NAP with chauffeured NCC car or van sourced via network)
 2. **Private Maritime Crossing** (Private speedboat or gozzo crossing across the Gulf of Naples)
-3. **Open-Top Taxi & Island Van** (Marina Grande direct transfer on request)
+3. **Open-Top Taxi & Island Van** (Capri Port transfer on request, with dedicated hostess assistance available upon arrival)
 4. **Dedicated Luggage Delivery** (Luggage delivered to villa or suite, arriving following guests)
 
 ---

@@ -1,17 +1,17 @@
 # Capri Destination Management Company (Capri DMC)
 
-**Proudly Owned by Caprese People**  
+**Proudly Owned by a Caprese Ladies Team**  
 *A Women-Owned Enterprise · Curated by Team Nesea · On-Ground Dispatch*
 
 ---
 
-## Your Local Team in Capri
-Since 2010, our founders have woven their lives into the island's fabric. We are the direct bridge between global luxury travel designers and the authentic heartbeat of Capri.
+## Your Team in Capri
+We have woven our lives into the island's fabric. We are the direct bridge between global luxury travel designers and the authentic heartbeat of Capri.
 
 ### Founding Leadership
-- **Giusy Perrotta**, Licensed Tourist Guide · Co-Founder: Born and raised on Capri, registered in Italy's National Register of Tourist Guides. Sharing the island's authentic maritime history and living community with 15+ years of local expertise.
-- **Melania Esposito**, Licensed Tourist Guide · Co-Founder: Born and raised on Capri, registered in Italy's National Register of Tourist Guides. Expert in tailoring bespoke cultural itineraries and milestone experiences to each guest's pace and interests.
-- **Roberta De Martino**, Licensed Tourist Guide · Co-Founder: Born and raised on Capri, registered in Italy's National Register of Tourist Guides and art historian curating Capri's imperial archaeology, Roman villas, and literary heritage.
+- **Giusy Perrotta**: Official licensed local tour guide born and raised in Capri. Sharing the island's authentic history and living community, focusing on local traditions and fashion.
+- **Melania Esposito**: Official licensed local tour guide born and raised in Capri. Expert in tailoring bespoke cultural itineraries, culinary experiences, and hiking tours.
+- **Roberta De Martino**: Official licensed local tour guide born and raised in Capri. Art Historian curating Capri's Imperial and Roman Villas archaeology and literary heritage.
 
 ---
 
@@ -48,50 +48,47 @@ Operated directly by our founding team and resident staff living in Capri 365 da
 
 ### Custom Experiences
 #### Hidden Hiking Excursions & Secret Nature Routes
-*Direct In-House Operation · Pristine Cliffside Trails Led by Native Guides* — **Direct In-House · Environmental Guides**
-Operated directly by our certified resident naturalist and environmental guides. Capri DMC leads guided walking expeditions along the island's secret, breathtaking cliffside paths far removed from mass commercial footfall: from the dramatic Sentiero dei Fortini coastal trail to Mount Solaro ridges, ancient hermitages, Passetiello, and panoramic sea lookouts.
-- Operated directly in-house by certified resident environmental guides
-- Exclusive routes: Sentiero dei Fortini, Passetiello, Monte Solaro, ancient hermitages
+*Pristine Cliffside Trails Led by Certified Local Guides* — **Environmental Guides**
+Capri DMC leads guided walking expeditions along the island's secret, breathtaking cliffside paths far removed from mass commercial footfall: from the fascinating Sentiero dei Fortini coastal trail to Mount Solaro ridges, the Pizzolungo trail, Passetiello, and panoramic sea lookouts.
+- Guided walks led by certified local environmental guides
+- Exclusive routes: Sentiero dei Fortini, Pizzolungo, Monte Solaro, ancient hermitages
 - Geological, botanical, and historical narrative from native Capresi
 - Private cliffside gourmet picnics with local wines and panoramic views
 
 #### Personal Shopper Service & High-Fashion Advisory
-*Direct In-House Desk · Via Camerelle Ateliers, Custom Sandals & Global Freight* — **Direct In-House · Personal Shopper Desk**
-Operated directly by our in-house shopping curatorship desk. We curate private salon viewings at premier luxury fashion houses along Via Camerelle, private appointments with master cordwainers for custom handmade leather sandals, bespoke knitwear, and niche perfumeries. We manage end-to-end Italian VAT tax-free documentation and insured door-to-door global shipping.
-- Operated directly in-house by Capri DMC's dedicated personal shopping team
-- Reserved boutique viewings, private salon appointments, and custom sandal fittings
-- Complete handling of Italian VAT/tax-free customs paperwork
-- End-to-end insured luxury freight and customs clearance direct to client residences
+*Via Camerelle Boutiques, Artisan Workshops & Worldwide Shipping* — **Personal Shopper Experience**
+Our personal shopper guides your clients through Capri's premier shopping streets and escorts them to the island's most exclusive boutiques—from iconic luxury fashion houses to celebrated local artisans. Exploring fashion, niche fragrances, handmade Capri sandals, and fine ceramics, we can also assist you in arranging private visits to local artisan workshops and coordinating worldwide shipping for every purchase.
+- Dedicated personal shopping accompaniment across luxury boutiques and authentic local artisans
+- Assistance with private artisan workshop visits (sandals, ceramics, fragrances) and worldwide shipping coordination
 
 #### Authentic Caprese Cooking Masterclasses
-*Curated via Premier Culinary Partners · In-Villa Immersions & Panoramic Feasts* — **Premier Culinary Partners**
-Arranged in partnership with select premier Caprese home hosts and culinary masters in authentic panoramic private estates. Your guests experience hands-on culinary workshops learning traditional Ravioli Capresi, fresh handmade pasta, catch of the day, classic Torta Caprese, and organic Limoncello paired with Campania DOC wines.
+*Curated via Premier Culinary Partners · In-Villa Immersions & Panoramic Feasts* — **Premier Culinary Experience**
+Immerse your clients in Capri's authentic culinary tradition. Your guests experience hands-on culinary workshops learning traditional Ravioli Capresi, fresh handmade pasta, classic Torta Caprese, and organic Limoncello paired with Campania DOC wines.
 - Coordinated with premier resident culinary masters and historic private estate owners
-- Hands-on preparation of classic Caprese recipes and fresh local seafood in panoramic villa kitchens
+- Hands-on preparation of classic Caprese recipes and fresh local food in panoramic villa kitchens
 - Guided wine pairing featuring Campania DOC and native island vintages
-- Customizable menus for dietary needs (Kosher-friendly, vegetarian, gluten-free)
+- Customizable menus for dietary needs (vegetarian, gluten-free)
 
-#### Personal Training, Sunrise Yoga & Private Wellness
+#### Personal Training, Sunrise & Sunset Yoga, and Private Wellness
 *Curated via Certified Elite Partners · In-Villa Fitness & Marine Sports* — **Certified Fitness & Wellness Partners**
-Coordinated through our vetted network of certified personal trainers, yoga masters, and marine sport instructors. We dispatch elite fitness professionals directly to private villas, yachts, or hotel terraces for sunrise yoga overlooking the Faraglioni, private Pilates, tennis coaching, and guided sea kayaking or stand-up paddleboarding in secluded emerald coves.
+Together with our trusted network, we can plan bespoke wellness and sports activities at private villas, aboard yachts, or at hotels—from sunrise and sunset yoga overlooking the Faraglioni to private Pilates, tennis coaching, and guided sea kayaking or stand-up paddleboarding in secluded emerald coves.
 - Coordinated with certified private trainers and yoga masters dispatched to villas, yachts, or suites
-- Sunrise yoga & Pilates sessions with Faraglioni or Ischia panoramas
+- Sunrise & sunset yoga and Pilates sessions with Faraglioni panoramas
 - Private sea kayaking and stand-up paddleboarding excursions in quiet coves
 - Exclusive court bookings and personalized fitness routines tailored to each guest
 
 #### Dedicated Babysitting & Professional Pet Sitting
 *Curated via Vetted Family Care Partners · Multilingual Childcare & Pet Freedom* — **Vetted Family Care Partners**
-Coordinated through thoroughly vetted, certified multilingual childcare professionals and pet-sitting specialists. Capri DMC arranges trusted support for VIP clients attending private yacht charters, romantic sunset dinners, or late-night celebrations across the entire island, ensuring absolute safety, attentive engagement, and complete peace of mind.
-- Coordinated with rigorously screened, certified childcare professionals fluent in Italian and English
+Through our trusted local network, we arrange reliable babysitters and pet sitters to care for your clients' loved ones, leaving them free to explore the island or enjoy a romantic candlelit dinner.
+- Coordinated with rigorously screened childcare professionals fluent in Italian and English
 - In-villa or in-suite babysitting for day, evening, or overnight assistance
 - Dedicated dog sitting, walking, and affectionate pet care tailored to luxury villa stays
 - Full flexibility: scheduled for specific excursions or available on-call with on-ground dispatch
 
 #### Private Celebrations, Dedicated Hostess & Tailored Event Services
 *Capri DMC Production with Premier Partners · Historic Villa Buyouts & Multilingual Hostesses* — **Curated Milestone Production**
-From intimate milestone anniversaries and historic cliffside villa buyouts to specialized Jewish celebrations (Bar Mitzvah, Torah readings overlooking the sea, and Kosher catering coordination). Capri DMC also provides professional, elegant multilingual hostesses for welcoming VIP arrivals, managing dockside guest reception, and coordinating custom on-island requests with dedicated attention.
+From intimate weddings and milestone anniversaries to private celebrations in historic cliffside villas, Capri DMC coordinates every detail with discretion and style. We also provide elegant multilingual hostesses to welcome VIP arrivals, manage dockside reception, and assist with bespoke on-island requests. Every milestone celebration belongs in Capri.
 - Produced by Capri DMC in collaboration with premier island estates, caterers, and florists
-- Specialized Jewish lifecycle planning: Bar/Bat Mitzvah, Torah readings & Kosher catering coordination
 - Professional multilingual hostess services for dockside VIP greeting, transfers, and private dinners
 - Custom on-demand on-island services coordinated with our trusted local network
 
@@ -101,7 +98,7 @@ From intimate milestone anniversaries and historic cliffside villa buyouts to sp
 ## Private & Exclusive Transfer Services
 1. **Airport Meet & Greet** (Naples International Airport NAP with chauffeured NCC car or van sourced via network)
 2. **Private Maritime Crossing** (Private speedboat or gozzo crossing across the Gulf of Naples)
-3. **Open-Top Taxi & Island Van** (Marina Grande direct transfer on request)
+3. **Open-Top Taxi & Island Van** (Capri Port transfer on request, with dedicated hostess assistance available upon arrival)
 4. **Dedicated Luggage Delivery** (Luggage delivered to villa or suite, arriving following guests)
 
 ---

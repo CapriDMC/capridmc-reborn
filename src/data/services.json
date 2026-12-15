@@ -78,40 +78,38 @@
     "id": "hiking-secret-routes",
     "slug": "capri-destination-management-company-hiking-in-capri-hidden-routes-of-excursion",
     "cluster": "Custom Experiences",
-    "delivery_model": "Direct In-House",
-    "delivery_label": "Direct In-House Operation",
+    "delivery_model": "Certified Environmental Guides",
+    "delivery_label": "Certified Local Environmental Guides",
     "title": "Hidden Hiking Excursions & Secret Nature Routes",
-    "subtitle": "Direct In-House Operation · Pristine Cliffside Trails Led by Native Guides",
-    "b2b_tag": "Direct In-House · Environmental Guides",
-    "description": "Operated directly by our certified resident naturalist and environmental guides. Capri DMC leads guided walking expeditions along the island's secret, breathtaking cliffside paths far removed from mass commercial footfall: from the dramatic Sentiero dei Fortini coastal trail to Mount Solaro ridges, ancient hermitages, Passetiello, and panoramic sea lookouts.",
+    "subtitle": "Pristine Cliffside Trails Led by Certified Local Guides",
+    "b2b_tag": "Environmental Guides",
+    "description": "Capri DMC leads guided walking expeditions along the island's secret, breathtaking cliffside paths far removed from mass commercial footfall: from the fascinating Sentiero dei Fortini coastal trail to Mount Solaro ridges, the Pizzolungo trail, Passetiello, and panoramic sea lookouts.",
     "b2b_features": [
-      "Operated directly in-house by certified resident environmental guides",
-      "Exclusive routes: Sentiero dei Fortini, Passetiello, Monte Solaro, ancient hermitages",
+      "Guided walks led by certified local environmental guides",
+      "Exclusive routes: Sentiero dei Fortini, Pizzolungo, Monte Solaro, ancient hermitages",
       "Geological, botanical, and historical narrative from native Capresi",
       "Private cliffside gourmet picnics with local wines and panoramic views"
     ],
     "image": "/images/capri/capri-mount-solaro-hiking.jpg",
-    "badge": "Directly Operated",
+    "badge": "Environmental Guides",
     "featured": false
   },
   {
     "id": "personal-shopper",
     "slug": "personal-shopper-service-capri-destination-management-company",
     "cluster": "Custom Experiences",
-    "delivery_model": "Direct In-House",
-    "delivery_label": "Direct In-House Operation",
+    "delivery_model": "Personal Shopper Experience",
+    "delivery_label": "Personal Shopper Experience",
     "title": "Personal Shopper Service & High-Fashion Advisory",
-    "subtitle": "Direct In-House Desk · Via Camerelle Ateliers, Custom Sandals & Global Freight",
-    "b2b_tag": "Direct In-House · Personal Shopper Desk",
-    "description": "Operated directly by our in-house shopping curatorship desk. We curate private salon viewings at premier luxury fashion houses along Via Camerelle, private appointments with master cordwainers for custom handmade leather sandals, bespoke knitwear, and niche perfumeries. We manage end-to-end Italian VAT tax-free documentation and insured door-to-door global shipping.",
+    "subtitle": "Via Camerelle Boutiques, Artisan Workshops & Worldwide Shipping",
+    "b2b_tag": "Personal Shopper Experience",
+    "description": "Our personal shopper guides your clients through Capri's premier shopping streets and escorts them to the island's most exclusive boutiques—from iconic luxury fashion houses to celebrated local artisans. Exploring fashion, niche fragrances, handmade Capri sandals, and fine ceramics, we can also assist you in arranging private visits to local artisan workshops and coordinating worldwide shipping for every purchase.",
     "b2b_features": [
-      "Operated directly in-house by Capri DMC's dedicated personal shopping team",
-      "Reserved boutique viewings, private salon appointments, and custom sandal fittings",
-      "Complete handling of Italian VAT/tax-free customs paperwork",
-      "End-to-end insured luxury freight and customs clearance direct to client residences"
+      "Dedicated personal shopping accompaniment across luxury boutiques and authentic local artisans",
+      "Assistance with private artisan workshop visits (sandals, ceramics, fragrances) and worldwide shipping coordination"
     ],
     "image": "/images/capri/capri-artisanal-sandals-shopper.jpg",
-    "badge": "Directly Operated",
+    "badge": "Personal Shopper",
     "featured": false
   },
   {
@@ -122,13 +120,13 @@
     "delivery_label": "Top-Tier Partner Network",
     "title": "Authentic Caprese Cooking Masterclasses",
     "subtitle": "Curated via Premier Culinary Partners · In-Villa Immersions & Panoramic Feasts",
-    "b2b_tag": "Premier Culinary Partners",
-    "description": "Arranged in partnership with select premier Caprese home hosts and culinary masters in authentic panoramic private estates. Your guests experience hands-on culinary workshops learning traditional Ravioli Capresi, fresh handmade pasta, catch of the day, classic Torta Caprese, and organic Limoncello paired with Campania DOC wines.",
+    "b2b_tag": "Premier Culinary Experience",
+    "description": "Immerse your clients in Capri's authentic culinary tradition. Your guests experience hands-on culinary workshops learning traditional Ravioli Capresi, fresh handmade pasta, classic Torta Caprese, and organic Limoncello paired with Campania DOC wines.",
     "b2b_features": [
       "Coordinated with premier resident culinary masters and historic private estate owners",
-      "Hands-on preparation of classic Caprese recipes and fresh local seafood in panoramic villa kitchens",
+      "Hands-on preparation of classic Caprese recipes and fresh local food in panoramic villa kitchens",
       "Guided wine pairing featuring Campania DOC and native island vintages",
-      "Customizable menus for dietary needs (Kosher-friendly, vegetarian, gluten-free)"
+      "Customizable menus for dietary needs (vegetarian, gluten-free)"
     ],
     "image": "/images/capri/anacapri-faro-sunset-aperitivo.jpg",
     "badge": "Top-Tier Partners",
@@ -140,13 +138,13 @@
     "cluster": "Custom Experiences",
     "delivery_model": "Top-Tier Partner Network",
     "delivery_label": "Top-Tier Partner Network",
-    "title": "Personal Training, Sunrise Yoga & Private Wellness",
+    "title": "Personal Training, Sunrise & Sunset Yoga, and Private Wellness",
     "subtitle": "Curated via Certified Elite Partners · In-Villa Fitness & Marine Sports",
     "b2b_tag": "Certified Fitness & Wellness Partners",
-    "description": "Coordinated through our vetted network of certified personal trainers, yoga masters, and marine sport instructors. We dispatch elite fitness professionals directly to private villas, yachts, or hotel terraces for sunrise yoga overlooking the Faraglioni, private Pilates, tennis coaching, and guided sea kayaking or stand-up paddleboarding in secluded emerald coves.",
+    "description": "Together with our trusted network, we can plan bespoke wellness and sports activities at private villas, aboard yachts, or at hotels—from sunrise and sunset yoga overlooking the Faraglioni to private Pilates, tennis coaching, and guided sea kayaking or stand-up paddleboarding in secluded emerald coves.",
     "b2b_features": [
       "Coordinated with certified private trainers and yoga masters dispatched to villas, yachts, or suites",
-      "Sunrise yoga & Pilates sessions with Faraglioni or Ischia panoramas",
+      "Sunrise & sunset yoga and Pilates sessions with Faraglioni panoramas",
       "Private sea kayaking and stand-up paddleboarding excursions in quiet coves",
       "Exclusive court bookings and personalized fitness routines tailored to each guest"
     ],
@@ -163,9 +161,9 @@
     "title": "Dedicated Babysitting & Professional Pet Sitting",
     "subtitle": "Curated via Vetted Family Care Partners · Multilingual Childcare & Pet Freedom",
     "b2b_tag": "Vetted Family Care Partners",
-    "description": "Coordinated through thoroughly vetted, certified multilingual childcare professionals and pet-sitting specialists. Capri DMC arranges trusted support for VIP clients attending private yacht charters, romantic sunset dinners, or late-night celebrations across the entire island, ensuring absolute safety, attentive engagement, and complete peace of mind.",
+    "description": "Through our trusted local network, we arrange reliable babysitters and pet sitters to care for your clients' loved ones, leaving them free to explore the island or enjoy a romantic candlelit dinner.",
     "b2b_features": [
-      "Coordinated with rigorously screened, certified childcare professionals fluent in Italian and English",
+      "Coordinated with rigorously screened childcare professionals fluent in Italian and English",
       "In-villa or in-suite babysitting for day, evening, or overnight assistance",
       "Dedicated dog sitting, walking, and affectionate pet care tailored to luxury villa stays",
       "Full flexibility: scheduled for specific excursions or available on-call with on-ground dispatch"
@@ -183,10 +181,9 @@
     "title": "Private Celebrations, Dedicated Hostess & Tailored Event Services",
     "subtitle": "Capri DMC Production with Premier Partners · Historic Villa Buyouts & Multilingual Hostesses",
     "b2b_tag": "Curated Milestone Production",
-    "description": "From intimate milestone anniversaries and historic cliffside villa buyouts to specialized Jewish celebrations (Bar Mitzvah, Torah readings overlooking the sea, and Kosher catering coordination). Capri DMC also provides professional, elegant multilingual hostesses for welcoming VIP arrivals, managing dockside guest reception, and coordinating custom on-island requests with dedicated attention.",
+    "description": "From intimate weddings and milestone anniversaries to private celebrations in historic cliffside villas, Capri DMC coordinates every detail with discretion and style. We also provide elegant multilingual hostesses to welcome VIP arrivals, manage dockside reception, and assist with bespoke on-island requests. Every milestone celebration belongs in Capri.",
     "b2b_features": [
       "Produced by Capri DMC in collaboration with premier island estates, caterers, and florists",
-      "Specialized Jewish lifecycle planning: Bar/Bat Mitzvah, Torah readings & Kosher catering coordination",
       "Professional multilingual hostess services for dockside VIP greeting, transfers, and private dinners",
       "Custom on-demand on-island services coordinated with our trusted local network"
     ],

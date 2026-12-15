@@ -15,7 +15,7 @@ const logisticsSteps = [
     step: "01",
     title: "Airport Meet & Greet",
     location: "Naples International Airport (NAP)",
-    description: "Personal greeting upon arrival. Fast-track baggage retrieval and direct chauffeured transfer in an NCC executive car or van to the port.",
+    description: "Personal greeting upon arrival and direct chauffeured transfer in an NCC executive car or van to the port.",
     badge: "Air-to-Ground"
   },
   {
@@ -28,8 +28,8 @@ const logisticsSteps = [
   {
     step: "03",
     title: "Open-Top Taxi & Island Van",
-    location: "Marina Grande, Capri",
-    description: "On arrival, guests are welcomed and transferred via open-top convertible island taxis (available on request through our network) or private vans to their destination.",
+    location: "Capri Port",
+    description: "On arrival, guests are welcomed and transferred via open-top convertible island taxis (available on request through our network) or private vans to their destination. Dedicated hostess assistance available upon arrival.",
     badge: "Capri Heritage"
   },
   {
@@ -624,7 +624,7 @@ const logisticsSteps = [
               ctx.font = '600 11px system-ui, sans-serif';
               ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
               ctx.shadowBlur = 4;
-              ctx.fillText(`${p.capital || ''}`, destPt[0] + 8, destPt[1] - 4);
+              ctx.fillText(`${p.capital_en || p.capital || ''}`, destPt[0] + 8, destPt[1] - 4);
               ctx.shadowBlur = 0;
             }
           }

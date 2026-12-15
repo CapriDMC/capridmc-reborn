@@ -195,7 +195,7 @@ const customExperiences = servicesData.filter(s => s.cluster === "Custom Experie
         "Seamless logistical execution, authentic on-ground dispatch, and discreet island expertise."
       </h3>
       <p class="text-white/70 font-light text-xs sm:text-sm uppercase tracking-[0.25em]">
-        Proudly Owned by Caprese People
+        Proudly Owned by a Caprese Ladies Team
       </p>
     </div>
   </div>
@@ -346,36 +346,6 @@ const customExperiences = servicesData.filter(s => s.cluster === "Custom Experie
     </div>
   </div>
 
-  <!-- =============================================================== -->
-  <!-- PARALLAX BAND 2: FULL-BLEED FIXED DRAMATIC COASTLINE WINDOW     -->
-  <!-- =============================================================== -->
-  <div class="cartier-parallax-window min-h-[70vh] lg:min-h-[80vh] flex items-center justify-center text-center px-6 py-20 relative">
-    <!-- Fixed Hardware-Accelerated Background -->
-    <picture>
-      <source srcset="/images/capri/capri-faraglioni-aerial-coastline.webp" type="image/webp" />
-      <img
-        src="/images/capri/capri-faraglioni-aerial-coastline.jpg"
-        alt="Capri Faraglioni Aerial Coastline"
-        class="cartier-parallax-bg"
-        loading="lazy"
-        decoding="async"
-      />
-    </picture>
-    <div class="absolute inset-0 bg-[#07142E]/65 pointer-events-none"></div>
-
-    <!-- Centered Editorial Typography Overlay -->
-    <div class="relative z-10 max-w-4xl mx-auto space-y-6 text-white parallax-quote gsap-reveal">
-      <span class="text-brand-gold uppercase tracking-[0.35em] text-xs font-semibold block">
-        Maison Philosophy
-      </span>
-      <h3 class="font-serif text-3xl sm:text-5xl lg:text-6xl text-white font-light leading-tight italic">
-        "Every offering presented across Capri DMC is engineered exclusively for luxury travel agencies, bespoke advisors, and discerning VIP clients."
-      </h3>
-      <p class="text-white/70 font-light text-xs sm:text-sm uppercase tracking-[0.25em]">
-        Verified On-Island Mastery · Zero Intermediaries
-      </p>
-    </div>
-  </div>
 
   <!-- =============================================================== -->
   <!-- LAYER 3 (SOLID WHITE): CUSTOM EXPERIENCES EDITORIAL GALLERY     -->
@@ -426,13 +396,11 @@ const customExperiences = servicesData.filter(s => s.cluster === "Custom Experie
                 <span class="text-[9px] uppercase tracking-[0.25em] text-brand-gold font-semibold block">
                   {String(idx + 5).padStart(2, '0')} · {service.b2b_tag}
                 </span>
-                <span class={`text-[8px] uppercase tracking-[0.2em] px-2 py-0.5 rounded-full font-medium ${
-                  service.delivery_model === 'Direct In-House'
-                    ? 'border border-brand-gold/40 text-brand-gold bg-brand-gold/5'
-                    : 'border border-gray-300 text-gray-600 bg-gray-50'
-                }`}>
-                  {service.delivery_model === 'Direct In-House' ? 'Direct In-House' : 'Premier Partners'}
-                </span>
+                {service.delivery_model === 'Top-Tier Partner Network' && (
+                  <span class="text-[8px] uppercase tracking-[0.2em] px-2 py-0.5 rounded-full font-medium border border-gray-300 text-gray-600 bg-gray-50">
+                    Premier Partners
+                  </span>
+                )}
               </div>
               <h4 class="font-serif text-2xl text-brand-navy font-normal group-hover:text-brand-gold transition-colors">
                 {service.title}
