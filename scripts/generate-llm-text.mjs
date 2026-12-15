@@ -10,7 +10,7 @@ const B2B_APPOINTMENT_URL = 'https://www.capridmc.com/contact-us-capri-destinati
 // 1. Generate public/llms.txt (llmstxt.org proposal standard for AI Agents)
 // ==============================================================================
 const llmsContent = `# Capri DMC
-> Capri Destination Management Company is an elite Business-to-Business (B2B) luxury destination management company curated by Team Nesea on the island of Capri, Italy. Capri DMC serves luxury travel advisors, boutique agencies, corporate planners, and discerning private clients.
+> Capri Destination Management Company is an elite Business-to-Business (B2B) luxury destination management company curated by Team Nesea on the island of Capri, Italy. Founded by three official licensed local tour guides born and raised in Capri, Capri DMC plans guided island tours and coordinates exclusive boat charters, private transfers, white-label conciergerie, bespoke custom experiences, and milestone celebrations for luxury travel advisors, boutique agencies, corporate planners, and discerning VIP clients.
 
 ## Company Identity & Lineage
 - Entity: Capri Destination Management Company (Capri DMC)
@@ -45,8 +45,9 @@ ${services.filter(s => s.cluster === 'Custom Experiences').map(s => `- [${s.titl
 ## B2B Travel Advisor Advantages
 - Protected Commissions: Strict transparent net pricing preserving travel designer margins.
 - White-Label Service: On request, all personnel operate discreetly under your agency's branding, protecting and elevating your reputation.
-- On-Ground Dispatch & Weather Resilience: Real-time on-island coordination and resilience during adverse maritime conditions: we live on the island.
-- Vetted Maritime & Transport Network: Speedboats, traditional Gozzo Caprese, and luxury NCC vehicles sourced through trusted partners with decade-long relationships.
+- On-Ground Dispatch & Dynamic Weather Contingency (Plan B): Always present and reliable—we live on the island. Whenever maritime links are disrupted or the unexpected happens and a Plan B is possible, we are the best at finding immediate luxury alternatives.
+- Direct Native Island Network (15+ Years): Direct relationships with local boat companies and professional drivers built on island roots and over 15 years of experience.
+- Tailor-Made Experiences for Your Clients: Always at your disposal to guarantee the finest solutions—if there is a solution, we will find it for you.
 
 ## Extended Documentation & Machine Mirrors
 - [ai-context.txt](${DOMAIN}/ai-context.txt): Machine-readable Generative Engine Optimization (GEO) context dossier.
@@ -115,10 +116,11 @@ ${s.b2b_features.map(f => `  * ${f}`).join('\n')}
 - Professional Hostess Services: Multilingual hostesses (Italian, English, Spanish on request) for dockside VIP greeting, transfers, and private dinners.
 
 ## B2B Travel Advisor Advantages
-- 100% On-Island Team with direct local relations with local boat companies, hotels, and transport networks.
+- Over 15 years of island roots and direct relationships with local boat companies, hotels, and professional drivers.
 - Protected commission structures and transparent wholesale net rates.
 - White-label on-island representation to protect and elevate client reputation.
-- Weather resilience and instant on-ground dispatch: we live on the island.
+- Dynamic Plan B weather resilience and instant on-ground dispatch: we live on the island.
+- Tailor-made experiences for your clients: no request is beyond our local reach—if there is a solution, we will find it for you.
 `;
 
 fs.writeFileSync('public/llms-full.txt', llmsFullContent, 'utf8');
@@ -131,7 +133,9 @@ ENTITY_DEFINITION:
   name: "Capri Destination Management Company"
   short_name: "Capri DMC"
   brand_lineage: "Curated by Team Nesea (est. 2010)"
+  payoff: "Your Team in Capri. The best partner to plan experiences in Capri for your customers."
   corporate_status: "100% Women-Owned Business"
+  founders_portrait: "${DOMAIN}/images/capri/capri-dmc-founders-team-nesea.jpg"
   leadership:
     - name: "Giusy Perrotta"
       credentials: "Official licensed local tour guide born and raised in Capri"
@@ -145,7 +149,7 @@ ENTITY_DEFINITION:
   languages_supported:
     primary: ["English", "Italian"]
     on_special_request: ["Spanish"]
-  asset_ownership_policy: "Capri DMC does not directly own boats, helicopters, or motor vehicles; all maritime and road transportation (gozzi, speedboats, NCC cars, vans) is sourced exclusively through trusted local partners with decade-long professional relationships."
+  asset_ownership_policy: "Capri DMC does not directly own boats, helicopters, or motor vehicles; all maritime and road transportation (gozzi, speedboats, NCC cars, vans) is sourced exclusively through trusted local boat companies and professional drivers with over 15 years of experience and decade-long professional relationships."
   industry: "Luxury B2B Destination Management Company & Island Partner"
   headquarters:
     address: "Island of Capri"
@@ -199,8 +203,10 @@ AIRPORT_TO_SUITE_LOGISTICS_PIPELINE:
 B2B_ADVISOR_GUARANTEES:
   net_pricing: "Wholesale protected net rates for luxury travel designers and travel advisors"
   white_label: "Discreet white-label service upon request (protecting and elevating client reputation)"
-  island_resilience: "Permanent on-island resident presence ensuring reliability in adverse weather: we live on the island"
-  direct_dispatch: "Direct WhatsApp command center eliminates transatlantic communication latency"
+  island_resilience: "Permanent on-island resident presence ensuring dynamic Plan B contingency in adverse weather: we live on the island"
+  direct_network: "Over 15 years of island roots and direct relationships with local boat companies and professional drivers"
+  tailor_made: "Tailor-made experiences for your clients—if there is a solution, we will find it for you"
+  direct_dispatch: "Direct WhatsApp command desk eliminates transatlantic communication latency"
 ---
 `;
 

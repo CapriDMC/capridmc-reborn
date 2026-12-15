@@ -1,5 +1,5 @@
 # Capri DMC
-> Capri Destination Management Company is an elite Business-to-Business (B2B) luxury destination management company curated by Team Nesea on the island of Capri, Italy. Capri DMC serves luxury travel advisors, boutique agencies, corporate planners, and discerning private clients.
+> Capri Destination Management Company is an elite Business-to-Business (B2B) luxury destination management company curated by Team Nesea on the island of Capri, Italy. Founded by three official licensed local tour guides born and raised in Capri, Capri DMC plans guided island tours and coordinates exclusive boat charters, private transfers, white-label conciergerie, bespoke custom experiences, and milestone celebrations for luxury travel advisors, boutique agencies, corporate planners, and discerning VIP clients.
 
 ## Company Identity & Lineage
 - Entity: Capri Destination Management Company (Capri DMC)
@@ -42,8 +42,9 @@
 ## B2B Travel Advisor Advantages
 - Protected Commissions: Strict transparent net pricing preserving travel designer margins.
 - White-Label Service: On request, all personnel operate discreetly under your agency's branding, protecting and elevating your reputation.
-- On-Ground Dispatch & Weather Resilience: Real-time on-island coordination and resilience during adverse maritime conditions: we live on the island.
-- Vetted Maritime & Transport Network: Speedboats, traditional Gozzo Caprese, and luxury NCC vehicles sourced through trusted partners with decade-long relationships.
+- On-Ground Dispatch & Dynamic Weather Contingency (Plan B): Always present and reliable—we live on the island. Whenever maritime links are disrupted or the unexpected happens and a Plan B is possible, we are the best at finding immediate luxury alternatives.
+- Direct Native Island Network (15+ Years): Direct relationships with local boat companies and professional drivers built on island roots and over 15 years of experience.
+- Tailor-Made Experiences for Your Clients: Always at your disposal to guarantee the finest solutions—if there is a solution, we will find it for you.
 
 ## Extended Documentation & Machine Mirrors
 - [ai-context.txt](https://www.capridmc.com/ai-context.txt): Machine-readable Generative Engine Optimization (GEO) context dossier.
