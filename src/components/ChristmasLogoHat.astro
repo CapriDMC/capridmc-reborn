@@ -1,0 +1,285 @@
+---
+// Studio-Lit Painterly Luxury Crimson Velvet & Plush Shearling Santa Hat Overlay
+// Uses smooth Gaussian-feathered cloth folds, subtle velvet plush micro-grain,
+// and sculpted curly shearling fleece (no harsh lines) hugging the Capri DMC medallion.
+interface Props {
+  variant?: "hero" | "footer";
+}
+const { variant = "hero" } = Astro.props;
+const uid = variant;
+---
+
+<div
+  aria-hidden="true"
+  class="christmas-hat-wrap pointer-events-none select-none absolute -top-[36%] left-[1%] w-[102%] aspect-[180/124] z-20"
+>
+  <svg
+    viewBox="0 0 180 124"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    class="w-full h-full overflow-visible"
+  >
+    <defs>
+      <!-- Deep Venetian Crimson Velvet -->
+      <linearGradient id={`velvet-base-${uid}`} x1="28" y1="16" x2="146" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#D11D34" />
+        <stop offset="28%" stop-color="#A80E21" />
+        <stop offset="68%" stop-color="#740613" />
+        <stop offset="100%" stop-color="#450209" />
+      </linearGradient>
+
+      <!-- Soft Studio Rim Light on Velvet Crown -->
+      <radialGradient id={`velvet-sheen-${uid}`} cx="38%" cy="30%" r="55%">
+        <stop offset="0%" stop-color="#FF6B7B" stop-opacity="0.45" />
+        <stop offset="45%" stop-color="#D11E33" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="#5E050E" stop-opacity="0" />
+      </radialGradient>
+
+      <!-- Deep Fold Occlusion -->
+      <linearGradient id={`fold-shade-${uid}`} x1="115" y1="30" x2="155" y2="68" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#3E0208" />
+        <stop offset="60%" stop-color="#60050F" />
+        <stop offset="100%" stop-color="#290105" />
+      </linearGradient>
+
+      <!-- Cartier Gold Piping -->
+      <linearGradient id={`gold-cord-${uid}`} x1="24" y1="80" x2="136" y2="80" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#9A7418" />
+        <stop offset="30%" stop-color="#E7C660" />
+        <stop offset="52%" stop-color="#FFF4BA" />
+        <stop offset="78%" stop-color="#D4AF37" />
+        <stop offset="100%" stop-color="#8B6814" />
+      </linearGradient>
+
+      <!-- Creamy Plush Shearling Fur Cylindrical Gradient -->
+      <linearGradient id={`fur-body-${uid}`} x1="80" y1="67" x2="80" y2="102" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFFFF" />
+        <stop offset="48%" stop-color="#F6F8FC" />
+        <stop offset="82%" stop-color="#E3E9F4" />
+        <stop offset="100%" stop-color="#C5D0E2" />
+      </linearGradient>
+
+      <!-- Soft Shaded Underside of Fur Cuff -->
+      <linearGradient id={`fur-under-${uid}`} x1="80" y1="74" x2="80" y2="104" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#DCE4F0" />
+        <stop offset="100%" stop-color="#B5C2D6" />
+      </linearGradient>
+
+      <!-- Pom-Pom Spherical Lighting -->
+      <radialGradient id={`pom-sphere-${uid}`} cx="36%" cy="30%" r="68%">
+        <stop offset="0%" stop-color="#FFFFFF" />
+        <stop offset="52%" stop-color="#F3F6FA" />
+        <stop offset="84%" stop-color="#D7E0EE" />
+        <stop offset="100%" stop-color="#B7C4D8" />
+      </radialGradient>
+
+      <!-- Brushed Plush Velvet Micro-Texture -->
+      <filter id={`velvet-grain-${uid}`} x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="3" seed="11" result="noise" />
+        <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise" />
+        <feComponentTransfer in="grayNoise" result="softNoise">
+          <feFuncA type="linear" slope="0.065" />
+        </feComponentTransfer>
+        <feComposite in="softNoise" in2="SourceGraphic" operator="atop" />
+      </filter>
+
+      <!-- Wooly Shearling Fleece Micro-Texture -->
+      <filter id={`shearling-tex-${uid}`} x="-8%" y="-8%" width="116%" height="122%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.34" numOctaves="4" seed="4" result="wool" />
+        <feColorMatrix type="saturate" values="0" in="wool" result="grayWool" />
+        <feComponentTransfer in="grayWool" result="softWool">
+          <feFuncA type="linear" slope="0.055" />
+        </feComponentTransfer>
+        <feComposite in="softWool" in2="SourceGraphic" operator="atop" />
+      </filter>
+
+      <!-- Smooth Feathered Blur for Cloth Folds & AO -->
+      <filter id={`soft-blur-${uid}`} x="-35%" y="-35%" width="170%" height="170%">
+        <feGaussianBlur stdDeviation="4.2" />
+      </filter>
+
+      <!-- Realistic Drop Shadow onto Medallion -->
+      <filter id={`fur-drop-${uid}`} x="-12%" y="-12%" width="128%" height="142%">
+        <feDropShadow dx="0" dy="3.4" stdDeviation="2.8" flood-color="#040C1E" flood-opacity="0.56" />
+      </filter>
+
+      <clipPath id={`crown-clip-${uid}`}>
+        <path d="M27 82 C29 44, 58 14, 97 13 C124 12, 146 29, 159 59 C160 63, 154 66, 149 62 C136 51, 125 46, 122 53 C124 62, 132 74, 135 82 C104 71, 57 72, 27 82 Z" />
+      </clipPath>
+    </defs>
+
+    <!-- 1. Grounding Contact Shadow directly on Medallion Rim -->
+    <path
+      d="M22 97 C48 79, 114 78, 141 97 C116 86, 48 87, 22 97 Z"
+      fill="#030A1A"
+      opacity="0.72"
+      filter={`url(#soft-blur-${uid})`}
+    />
+
+    <!-- 2. Sculpted Velvet Hat Crown & Draped Tail -->
+    <g class="hat-crown-group">
+      <!-- Tail Shadow Fold -->
+      <path
+        d="M117 31 C138 34, 156 48, 160 67 C148 61, 136 53, 126 48 Z"
+        fill={`url(#fold-shade-${uid})`}
+      />
+
+      <!-- Velvet Base Shape -->
+      <path
+        d="M27 82 C29 44, 58 14, 97 13 C124 12, 146 29, 159 59 C160 63, 154 66, 149 62 C136 51, 125 46, 122 53 C124 62, 132 74, 135 82 C104 71, 57 72, 27 82 Z"
+        fill={`url(#velvet-base-${uid})`}
+        filter={`url(#velvet-grain-${uid})`}
+      />
+
+      <!-- Feathered Painterly Cloth Lighting (no harsh stroke lines) -->
+      <g clip-path={`url(#crown-clip-${uid})`}>
+        <!-- Studio key light across left/top crown -->
+        <ellipse
+          cx="68"
+          cy="38"
+          rx="42"
+          ry="24"
+          fill={`url(#velvet-sheen-${uid})`}
+          transform="rotate(-16 68 38)"
+        />
+        <!-- Soft draped fold shadow -->
+        <path
+          d="M78 75 C85 52, 99 38, 122 41 C128 49, 129 63, 129 76 Z"
+          fill="#2B0207"
+          opacity="0.48"
+          filter={`url(#soft-blur-${uid})`}
+        />
+        <!-- Secondary gentle highlight ridge -->
+        <path
+          d="M92 72 C95 54, 104 42, 118 39"
+          stroke="#EF5366"
+          stroke-width="6"
+          stroke-linecap="round"
+          opacity="0.16"
+          filter={`url(#soft-blur-${uid})`}
+        />
+        <!-- Ambient occlusion shadow along fur rim -->
+        <path
+          d="M24 76 C56 66, 104 66, 136 76 L136 85 L24 85 Z"
+          fill="#260105"
+          opacity="0.62"
+          filter={`url(#soft-blur-${uid})`}
+        />
+      </g>
+
+      <!-- Pom-Pom Contact Shadow on Tail Tip -->
+      <circle cx="154" cy="66" r="11.5" fill="#2A0308" opacity="0.48" filter={`url(#soft-blur-${uid})`} />
+
+      <!-- Realistic Cloud-Soft Shearling Pom-Pom (smooth overlapping wool tufts, zero spikes) -->
+      <g class="hat-pom-group" filter={`url(#fur-drop-${uid})`}>
+        <!-- Base shaded sphere -->
+        <circle cx="159" cy="65" r="12.5" fill="#C4D0E2" />
+        <!-- Overlapping rounded shearling fleece lobes -->
+        <circle cx="150" cy="62" r="6.2" fill="#F2F5FA" />
+        <circle cx="154.5" cy="55.5" r="6.4" fill="#FFFFFF" />
+        <circle cx="162.5" cy="55.5" r="6.2" fill="#FFFFFF" />
+        <circle cx="167.5" cy="62.5" r="5.8" fill="#F4F7FB" />
+        <circle cx="165" cy="70.5" r="5.8" fill="#E0E7F2" />
+        <circle cx="157" cy="72.5" r="5.8" fill="#DCE4F0" />
+        <circle cx="150.5" cy="69" r="5.4" fill="#E5ECF5" />
+        <!-- Luminous top spherical fleece fill -->
+        <circle cx="158.5" cy="64" r="11.2" fill={`url(#pom-sphere-${uid})`} filter={`url(#shearling-tex-${uid})`} />
+        <!-- Gentle moonlight specular glow -->
+        <ellipse cx="154.5" cy="59" rx="4.8" ry="3.4" fill="#FFFFFF" opacity="0.72" transform="rotate(-18 154.5 59)" />
+      </g>
+    </g>
+
+    <!-- 3. Plush Shearling Fur Cuff (Sculpted overlapping wool puffs, soft shadows, no hard pins) -->
+    <g filter={`url(#fur-drop-${uid})`}>
+      <!-- Lower shaded fleece roll -->
+      <path
+        d="
+          M16 89
+          C14 82, 19 76, 26 77
+          C36 70, 54 67, 80 67
+          C107 67, 125 70, 135 77
+          C142 76, 146 82, 143 89
+          C141 96, 133 98, 126 95
+          C111 89, 96 88, 80 88
+          C64 88, 49 89, 34 95
+          C27 98, 19 96, 16 89 Z
+        "
+        fill={`url(#fur-under-${uid})`}
+      />
+
+      <!-- Sculpted overlapping organic shearling tufts around silhouette -->
+      <g fill="#F8FAFD">
+        <circle cx="22" cy="84" r="6.8" fill="#EFF3F9" />
+        <circle cx="30" cy="78" r="7.4" />
+        <circle cx="42" cy="74.5" r="7.6" />
+        <circle cx="55" cy="72" r="7.8" />
+        <circle cx="68" cy="70.8" r="8.0" />
+        <circle cx="81" cy="70.5" r="8.2" />
+        <circle cx="95" cy="71.2" r="8.0" />
+        <circle cx="108" cy="72.5" r="7.8" />
+        <circle cx="121" cy="74.8" r="7.5" />
+        <circle cx="132" cy="78.5" r="7.2" fill="#F2F6FB" />
+        <circle cx="138.5" cy="84.5" r="6.4" fill="#E6ECF5" />
+      </g>
+
+      <!-- Main Cylindrical Plush Fleece Body with Wool Texture -->
+      <path
+        d="
+          M17 87
+          C15 80, 21 74, 29 75
+          C35 70, 46 69, 54 71.5
+          C62 67, 72 67, 80 69.5
+          C89 67, 99 67, 107 71.5
+          C115 69, 126 70, 132 75
+          C140 75, 144 81, 141 88
+          C139 94, 131 96, 124 93
+          C116 89, 108 88, 100 89
+          C93 87, 86 87, 80 88
+          C74 87, 67 87, 60 89
+          C52 88, 44 89, 36 93
+          C29 96, 20 94, 17 87 Z
+        "
+        fill={`url(#fur-body-${uid})`}
+        filter={`url(#shearling-tex-${uid})`}
+      />
+
+      <!-- Soft Feathered Fleece Volume Highlights -->
+      <ellipse cx="44" cy="79.5" rx="14" ry="4.8" fill="#FFFFFF" opacity="0.68" transform="rotate(-10 44 79.5)" />
+      <ellipse cx="80" cy="75.5" rx="22" ry="4.8" fill="#FFFFFF" opacity="0.78" />
+      <ellipse cx="116" cy="79.5" rx="14" ry="4.8" fill="#FFFFFF" opacity="0.68" transform="rotate(10 116 79.5)" />
+
+      <!-- Cartier Gold Braided Piping tucked cleanly along the velvet-to-fur seam -->
+      <path
+        d="M27 73.5 C56 64, 104 64, 133 73.5"
+        stroke={`url(#gold-cord-${uid})`}
+        stroke-width="1.9"
+        stroke-linecap="round"
+        opacity="0.94"
+      />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .christmas-hat-wrap {
+    transform-origin: 48% 76%;
+    transform: rotate(-6.5deg);
+  }
+  .hat-pom-group {
+    transform-origin: 144px 54px;
+    animation: capri-hat-breeze 7.5s ease-in-out infinite;
+  }
+  @keyframes capri-hat-breeze {
+    0%, 100% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(2.2deg) translateY(0.8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hat-pom-group {
+      animation: none;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 // Concise Luxury Editorial Footer & Presentation
+import ChristmasLogoHat from './ChristmasLogoHat.astro';
 const emailContact = "mailto:partnerships@capridmc.com?subject=Richiesta%20Informazioni%20Capri%20DMC";
 const phoneContact = "tel:+393335943947";
 const whatsappContact = "https://wa.me/393335943947?text=Buongiorno%20Capri%20DMC%2C%20desidero%20informazioni%20sui%20vostri%20servizi%20di%20destination%20management.";
@@ -11,18 +12,21 @@ const whatsappContact = "https://wa.me/393335943947?text=Buongiorno%20Capri%20DM
     
     <!-- Hallmark Medallion Logo -->
     <div class="flex flex-col items-center">
-      <picture>
-        <source srcset="/logo.webp" type="image/webp" />
-        <img
-          src="/logo.png"
-          alt="Capri DMC Official Crest"
-          width="88"
-          height="88"
-          class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-contain ring-1 ring-brand-gold/60 p-1 shadow-2xl"
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
+      <div class="relative inline-block overflow-visible mt-4">
+        <ChristmasLogoHat variant="footer" />
+        <picture>
+          <source srcset="/logo.webp" type="image/webp" />
+          <img
+            src="/logo.png"
+            alt="Capri DMC Official Crest"
+            width="88"
+            height="88"
+            class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-contain ring-1 ring-brand-gold/60 p-1 shadow-2xl"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </div>
       <span class="font-serif text-2xl sm:text-3xl font-light tracking-[0.2em] uppercase text-white mt-4">
         Capri DMC
       </span>

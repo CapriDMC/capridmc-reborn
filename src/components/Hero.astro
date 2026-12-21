@@ -1,5 +1,6 @@
 ---
 // Cartier-Inspired Cinematic Above-the-Fold Hero Section with Full Parallax Window & Physical Layering
+import ChristmasLogoHat from './ChristmasLogoHat.astro';
 const emailContact = "mailto:partnerships@capridmc.com?subject=Richiesta%20Servizi%20Capri%20DMC";
 ---
 
@@ -33,20 +34,23 @@ const emailContact = "mailto:partnerships@capridmc.com?subject=Richiesta%20Servi
   <div id="hero-content" class="relative z-10 max-w-4xl px-6 lg:px-12 flex flex-col items-center my-auto will-change-transform">
     
     <!-- Official Medallion Logo as Luxury Hallmark Seal -->
-    <div class="hero-item gsap-reveal mb-6 flex flex-col items-center">
-      <picture>
-        <source srcset="/logo.webp" type="image/webp" />
-        <img
-          src="/logo.png"
-          alt="Capri DMC Official Crest Hallmark"
-          width="144"
-          height="144"
-          class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full object-contain ring-1 ring-brand-gold/70 p-1.5 shadow-2xl"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </picture>
+    <div class="hero-item gsap-reveal mb-5 flex flex-col items-center">
+      <div class="relative inline-block overflow-visible">
+        <ChristmasLogoHat variant="hero" />
+        <picture>
+          <source srcset="/logo.webp" type="image/webp" />
+          <img
+            src="/logo.png"
+            alt="Capri DMC Official Crest Hallmark"
+            width="144"
+            height="144"
+            class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full object-contain ring-1 ring-brand-gold/70 p-1.5 shadow-2xl"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
     </div>
 
     <!-- Editorial Tagline & Heritage Credentials -->

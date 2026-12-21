@@ -1,0 +1,809 @@
+---
+// Ultra-High-DPI Cartier-Inspired Luxury Snowfall Engine + Capri Blue Lizard Easter Egg
+// Pre-renders 160px @ up to 3x DPR (480x480px) faceted dendritic snow crystals,
+// Gaussian bokeh orbs, champagne stardust glints, AND an animated Podarcis siculus coeruleus
+// (Capri's legendary Faraglioni Blue Lizard) gliding down occasionally as a rare Easter egg.
+---
+
+<canvas
+  id="capri-christmas-snow"
+  aria-hidden="true"
+  class="fixed inset-0 w-full h-full pointer-events-none z-[35]"
+></canvas>
+
+<script is:inline>
+  (() => {
+    const initSnowfall = () => {
+      const canvas = document.getElementById("capri-christmas-snow");
+      if (!(canvas instanceof HTMLCanvasElement)) return;
+      const ctx = canvas.getContext("2d", { alpha: true });
+      if (!ctx) return;
+
+      const prefersReducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const MAX_DPR = Math.min(window.devicePixelRatio || 1, 3);
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+
+      const resizeCanvas = () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * MAX_DPR);
+        canvas.height = Math.round(height * MAX_DPR);
+        ctx.setTransform(MAX_DPR, 0, 0, MAX_DPR, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+      };
+      resizeCanvas();
+
+      // Track vertical screen bands covered by light-surface sections (#FAF8F5 / #FFFFFF)
+      let lightBands = [];
+      const updateLightBands = () => {
+        const els = document.querySelectorAll(
+          ".cartier-layer-solid-light, .cartier-layer-solid-white"
+        );
+        const bands = [];
+        for (const el of els) {
+          const r = el.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < height) {
+            bands.push([Math.max(0, r.top), Math.min(height, r.bottom)]);
+          }
+        }
+        lightBands = bands;
+      };
+      updateLightBands();
+
+      const isOverLightSurface = (y) => {
+        for (let i = 0; i < lightBands.length; i++) {
+          if (y >= lightBands[i][0] && y <= lightBands[i][1]) return true;
+        }
+        return false;
+      };
+
+      // -------------------------------------------------------------------
+      // 1. ULTRA-HIGH-DPI SPRITE ATLAS (160px @ up to 3x DPR = 480px sharp)
+      // -------------------------------------------------------------------
+      const spriteSize = 160;
+      const makeOffscreen = (w = spriteSize, h = spriteSize) => {
+        const c = document.createElement("canvas");
+        c.width = Math.round(w * MAX_DPR);
+        c.height = Math.round(h * MAX_DPR);
+        const sctx = c.getContext("2d");
+        sctx.setTransform(MAX_DPR, 0, 0, MAX_DPR, 0, 0);
+        sctx.imageSmoothingEnabled = true;
+        sctx.imageSmoothingQuality = "high";
+        return { canvas: c, ctx: sctx };
+      };
+
+      const drawCrystalPaths = (s, variant, R, extraWidth, strokeStyle) => {
+        s.strokeStyle = strokeStyle;
+        for (let arm = 0; arm < 6; arm++) {
+          s.save();
+          s.rotate((arm * Math.PI) / 3);
+
+          // Main radial crystal spine (crisp tapered thickness)
+          s.lineWidth = (variant % 2 === 0 ? 2.5 : 2.2) + extraWidth;
+          s.beginPath();
+          s.moveTo(0, 0);
+          s.lineTo(0, -R);
+          s.stroke();
+
+          // Inner geometric hexagonal collar / star bridge
+          const rHex = variant === 5 ? R * 0.34 : R * 0.24;
+          s.lineWidth = 1.7 + extraWidth;
+          s.beginPath();
+          s.moveTo(-rHex * 0.5, -rHex * 0.866);
+          s.lineTo(rHex * 0.5, -rHex * 0.866);
+          s.stroke();
+
+          // Inner diamond ring on royal rosette variants
+          if (variant === 0 || variant === 3 || variant === 4) {
+            const rMid = R * 0.52;
+            s.lineWidth = 1.35 + extraWidth;
+            s.beginPath();
+            s.moveTo(-rMid * 0.5, -rMid * 0.866);
+            s.lineTo(0, -R * 0.42);
+            s.lineTo(rMid * 0.5, -rMid * 0.866);
+            s.stroke();
+          }
+
+          // Primary fern-like dendritic branches
+          const b1 = R * 0.39;
+          const l1 = variant === 2 ? R * 0.25 : R * 0.31;
+          s.lineWidth = 1.9 + extraWidth;
+          s.beginPath();
+          s.moveTo(0, -b1);
+          s.lineTo(-l1 * 0.72, -(b1 + l1 * 0.68));
+          s.moveTo(0, -b1);
+          s.lineTo(l1 * 0.72, -(b1 + l1 * 0.68));
+          s.stroke();
+
+          // Secondary sharp crystal branches
+          const b2 = R * 0.65;
+          const l2 = variant === 1 ? R * 0.26 : R * 0.22;
+          s.lineWidth = 1.65 + extraWidth;
+          s.beginPath();
+          s.moveTo(0, -b2);
+          s.lineTo(-l2 * 0.76, -(b2 + l2 * 0.64));
+          s.moveTo(0, -b2);
+          s.lineTo(l2 * 0.76, -(b2 + l2 * 0.64));
+          s.stroke();
+
+          // Fine outer chevron barbs or faceted crystal crown
+          if (variant === 1 || variant === 4 || variant === 5) {
+            const b3 = R * 0.84;
+            const l3 = R * 0.13;
+            s.lineWidth = 1.35 + extraWidth;
+            s.beginPath();
+            s.moveTo(0, -b3);
+            s.lineTo(-l3 * 0.82, -(b3 + l3 * 0.72));
+            s.moveTo(0, -b3);
+            s.lineTo(l3 * 0.82, -(b3 + l3 * 0.72));
+            s.stroke();
+          }
+
+          if (variant === 2 || variant === 3 || variant === 0) {
+            const rt = R * 0.87;
+            s.lineWidth = 1.4 + extraWidth;
+            s.beginPath();
+            s.moveTo(0, -R - 3);
+            s.lineTo(-4.4, -rt);
+            s.lineTo(0, -rt + 4.8);
+            s.lineTo(4.4, -rt);
+            s.closePath();
+            s.stroke();
+          }
+
+          s.restore();
+        }
+      };
+
+      const createCrystalSprite = (variant, onLightBg) => {
+        const { canvas: spr, ctx: s } = makeOffscreen();
+        const cx = spriteSize / 2;
+        const cy = spriteSize / 2;
+        const R = 60;
+
+        s.translate(cx, cy);
+        s.lineCap = "round";
+        s.lineJoin = "round";
+
+        if (onLightBg) {
+          // Etched frosted sapphire-slate & antique Cartier gold filigree
+          drawCrystalPaths(s, variant, R, 2.8, "rgba(106, 147, 195, 0.25)");
+          drawCrystalPaths(
+            s,
+            variant,
+            R,
+            0.55,
+            variant === 3 || variant === 5
+              ? "rgba(168, 128, 24, 0.78)"
+              : "rgba(68, 104, 156, 0.80)"
+          );
+          drawCrystalPaths(s, variant, R, -0.45, "rgba(255, 255, 255, 0.92)");
+
+          const hubGrad = s.createRadialGradient(0, 0, 0, 0, 0, 10);
+          hubGrad.addColorStop(0, "rgba(255, 255, 255, 0.98)");
+          hubGrad.addColorStop(0.5, "rgba(212, 175, 55, 0.72)");
+          hubGrad.addColorStop(1, "rgba(106, 147, 195, 0)");
+          s.fillStyle = hubGrad;
+          s.beginPath();
+          s.arc(0, 0, 10, 0, Math.PI * 2);
+          s.fill();
+        } else {
+          // Ultra-crisp diamond-white crystal with icy sapphire shadow outline
+          drawCrystalPaths(s, variant, R, 3.2, "rgba(7, 20, 46, 0.34)");
+          drawCrystalPaths(s, variant, R, 1.3, "rgba(218, 236, 255, 0.65)");
+          drawCrystalPaths(
+            s,
+            variant,
+            R,
+            0,
+            variant === 3 || variant === 5
+              ? "rgba(255, 251, 236, 1)"
+              : "rgba(255, 255, 255, 1)"
+          );
+
+          const hubGrad = s.createRadialGradient(0, 0, 0, 0, 0, 11);
+          hubGrad.addColorStop(0, "rgba(255, 255, 255, 1)");
+          hubGrad.addColorStop(0.45, "rgba(244, 224, 158, 0.78)");
+          hubGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+          s.fillStyle = hubGrad;
+          s.beginPath();
+          s.arc(0, 0, 11, 0, Math.PI * 2);
+          s.fill();
+        }
+
+        return spr;
+      };
+
+      const createBokehOrbSprite = (softness, champagneTint, onLightBg) => {
+        const { canvas: spr, ctx: s } = makeOffscreen();
+        const cx = spriteSize / 2;
+        const cy = spriteSize / 2;
+        const rad = 56;
+
+        const g = s.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        if (onLightBg) {
+          if (champagneTint) {
+            g.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+            g.addColorStop(softness * 0.45, "rgba(212, 175, 55, 0.56)");
+            g.addColorStop(softness, "rgba(212, 175, 55, 0.20)");
+            g.addColorStop(1, "rgba(212, 175, 55, 0)");
+          } else {
+            g.addColorStop(0, "rgba(255, 255, 255, 0.98)");
+            g.addColorStop(softness * 0.48, "rgba(116, 152, 198, 0.54)");
+            g.addColorStop(softness, "rgba(92, 130, 178, 0.20)");
+            g.addColorStop(1, "rgba(92, 130, 178, 0)");
+          }
+        } else {
+          if (champagneTint) {
+            g.addColorStop(0, "rgba(255, 253, 245, 0.99)");
+            g.addColorStop(softness * 0.45, "rgba(248, 236, 200, 0.88)");
+            g.addColorStop(softness, "rgba(235, 225, 195, 0.34)");
+            g.addColorStop(1, "rgba(255, 255, 255, 0)");
+          } else {
+            g.addColorStop(0, "rgba(255, 255, 255, 0.99)");
+            g.addColorStop(softness * 0.45, "rgba(248, 251, 255, 0.90)");
+            g.addColorStop(softness, "rgba(225, 238, 255, 0.36)");
+            g.addColorStop(1, "rgba(255, 255, 255, 0)");
+          }
+        }
+        s.fillStyle = g;
+        s.beginPath();
+        s.arc(cx, cy, rad, 0, Math.PI * 2);
+        s.fill();
+
+        return spr;
+      };
+
+      const createGlintSprite = (gold, onLightBg) => {
+        const { canvas: spr, ctx: s } = makeOffscreen();
+        const cx = spriteSize / 2;
+        const cy = spriteSize / 2;
+        s.translate(cx, cy);
+
+        const glow = s.createRadialGradient(0, 0, 0, 0, 0, 42);
+        if (onLightBg) {
+          glow.addColorStop(0, gold ? "rgba(212, 175, 55, 0.88)" : "rgba(92, 134, 186, 0.82)");
+          glow.addColorStop(0.4, gold ? "rgba(212, 175, 55, 0.3)" : "rgba(92, 134, 186, 0.24)");
+          glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+        } else {
+          glow.addColorStop(0, gold ? "rgba(244, 212, 114, 0.92)" : "rgba(255, 255, 255, 0.95)");
+          glow.addColorStop(0.35, gold ? "rgba(212, 175, 55, 0.36)" : "rgba(215, 232, 255, 0.34)");
+          glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+        }
+        s.fillStyle = glow;
+        s.beginPath();
+        s.arc(0, 0, 42, 0, Math.PI * 2);
+        s.fill();
+
+        s.fillStyle = onLightBg
+          ? gold ? "#C89D28" : "#5D87BC"
+          : gold ? "#FCE9A8" : "#FFFFFF";
+        s.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 2;
+          const ox = Math.cos(a) * 40;
+          const oy = Math.sin(a) * 40;
+          const ix = Math.cos(a + Math.PI / 4) * 5.2;
+          const iy = Math.sin(a + Math.PI / 4) * 5.2;
+          if (i === 0) s.moveTo(ox, oy);
+          else s.lineTo(ox, oy);
+          s.lineTo(ix, iy);
+        }
+        s.closePath();
+        s.fill();
+        return spr;
+      };
+
+      // -------------------------------------------------------------------
+      // 2. EASTER EGG: CAPRI BLUE LIZARD (Podarcis siculus coeruleus)
+      //    8-frame high-DPI pre-rendered undulating animation strip
+      // -------------------------------------------------------------------
+      const lizardSize = 180;
+      const createBlueLizardFrame = (phase) => {
+        const { canvas: spr, ctx: s } = makeOffscreen(lizardSize, lizardSize);
+        const cx = lizardSize / 2;
+        const cy = lizardSize / 2;
+        s.translate(cx, cy);
+
+        // Soft sapphire-turquoise aura so she glows gently as a hidden gem
+        const aura = s.createRadialGradient(0, -6, 6, 0, 0, 74);
+        aura.addColorStop(0, "rgba(56, 189, 248, 0.24)");
+        aura.addColorStop(0.55, "rgba(29, 116, 232, 0.10)");
+        aura.addColorStop(1, "rgba(14, 165, 233, 0)");
+        s.fillStyle = aura;
+        s.beginPath();
+        s.arc(0, 0, 74, 0, Math.PI * 2);
+        s.fill();
+
+        // Dorsal centerline sinusoidal wave from snout (y=+48 facing down) to tail tip (y=-76)
+        const spineX = (y) => {
+          // Tail waves more strongly than torso/head
+          const tailFactor = y < 0 ? Math.min(1.6, Math.abs(y) / 42) : 0.18;
+          return Math.sin(phase + y * 0.085) * 8.5 * tailFactor;
+        };
+
+        // Compute spine samples: y from +46 (nose) to -76 (tail tip)
+        const pts = [];
+        const steps = 44;
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps; // 0 = nose, 1 = tail tip
+          const y = 46 - t * 122;
+          const x = spineX(y);
+          // Width profile along snout -> neck -> torso -> hips -> tapering whip tail
+          let halfW = 1;
+          if (t < 0.09) halfW = 2.2 + (t / 0.09) * 5.2; // snout
+          else if (t < 0.18) halfW = 7.4 - ((t - 0.09) / 0.09) * 2.2; // neck
+          else if (t < 0.44) halfW = 5.2 + Math.sin(((t - 0.18) / 0.26) * Math.PI) * 3.9; // torso
+          else halfW = Math.max(0.55, 5.2 * Math.pow(1 - (t - 0.44) / 0.56, 1.55)); // tapering tail
+          pts.push({ x, y, t, halfW });
+        }
+
+        // Draw 4 tiny splayed legs (articulated with stride phase)
+        const drawLimb = (anchorIdx, side, strideOff, scale) => {
+          const p = pts[anchorIdx];
+          const swing = Math.sin(phase + strideOff) * 5.5;
+          const ex = p.x + side * (11.5 * scale);
+          const ey = p.y - 2 + swing * side * 0.5;
+          const fx = ex + side * (5.5 * scale);
+          const fy = ey + 5.5 * scale + swing * side * 0.35;
+
+          s.lineCap = "round";
+          s.lineJoin = "round";
+
+          // Dark indigo rim for contrast on both dark navy & cream
+          s.strokeStyle = "#082454";
+          s.lineWidth = 4.6 * scale;
+          s.beginPath();
+          s.moveTo(p.x, p.y);
+          s.lineTo(ex, ey);
+          s.lineTo(fx, fy);
+          s.stroke();
+
+          // Vivid Capri cobalt fill
+          s.strokeStyle = "#1D78EA";
+          s.lineWidth = 2.8 * scale;
+          s.beginPath();
+          s.moveTo(p.x, p.y);
+          s.lineTo(ex, ey);
+          s.lineTo(fx, fy);
+          s.stroke();
+
+          // 3 tiny delicate toes
+          s.strokeStyle = "#38BDF8";
+          s.lineWidth = 1.15 * scale;
+          for (const dAng of [-0.45, 0, 0.45]) {
+            s.beginPath();
+            s.moveTo(fx, fy);
+            s.lineTo(
+              fx + (side * 3.8 * Math.cos(dAng)) * scale,
+              fy + (4.2 + dAng * 2.5) * scale
+            );
+            s.stroke();
+          }
+        };
+
+        drawLimb(9, -1, 0, 0.92);            // Front left
+        drawLimb(9, 1, Math.PI, 0.92);       // Front right
+        drawLimb(19, -1, Math.PI, 1.04);     // Hind left
+        drawLimb(19, 1, 0, 1.04);            // Hind right
+
+        // Build closed body outline polygon
+        const leftEdge = [];
+        const rightEdge = [];
+        for (let i = 0; i < pts.length; i++) {
+          const prev = pts[Math.max(0, i - 1)];
+          const next = pts[Math.min(pts.length - 1, i + 1)];
+          const dx = next.x - prev.x;
+          const dy = next.y - prev.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = -dy / len;
+          const ny = dx / len;
+          leftEdge.push({ x: pts[i].x + nx * pts[i].halfW, y: pts[i].y + ny * pts[i].halfW });
+          rightEdge.push({ x: pts[i].x - nx * pts[i].halfW, y: pts[i].y - ny * pts[i].halfW });
+        }
+
+        const traceBody = () => {
+          s.beginPath();
+          s.moveTo(pts[0].x, pts[0].y + 2.5);
+          for (const p of leftEdge) s.lineTo(p.x, p.y);
+          for (let i = rightEdge.length - 1; i >= 0; i--) s.lineTo(rightEdge[i].x, rightEdge[i].y);
+          s.closePath();
+        };
+
+        // Crisp dark sapphire contour so lizard reads clearly over #FAF8F5 cream & #07142E navy
+        traceBody();
+        s.strokeStyle = "#061B47";
+        s.lineWidth = 2.6;
+        s.stroke();
+
+        // Rich Capri Faraglioni Blue gradient fill
+        const bodyGrad = s.createLinearGradient(-14, 46, 14, -76);
+        bodyGrad.addColorStop(0, "#38BDF8");    // Electric sky cyan head
+        bodyGrad.addColorStop(0.28, "#1E6CE6"); // Cobalt Faraglioni sapphire
+        bodyGrad.addColorStop(0.62, "#0E4CC4"); // Deep Capri sea blue
+        bodyGrad.addColorStop(1, "#22D3EE");    // Iridescent turquoise tail tip
+        s.fillStyle = bodyGrad;
+        s.fill();
+
+        // Glossy dorsal turquoise highlight stripe
+        s.save();
+        traceBody();
+        s.clip();
+        s.strokeStyle = "rgba(125, 240, 255, 0.72)";
+        s.lineWidth = 4.2;
+        s.lineCap = "round";
+        s.beginPath();
+        for (let i = 3; i < 24; i++) {
+          if (i === 3) s.moveTo(pts[i].x, pts[i].y);
+          else s.lineTo(pts[i].x, pts[i].y);
+        }
+        s.stroke();
+
+        // Characteristic Podarcis coeruleus dark reticulated spots along flanks
+        s.fillStyle = "rgba(6, 20, 56, 0.62)";
+        for (let i = 6; i < 22; i += 2) {
+          const p = pts[i];
+          const off = p.halfW * 0.52;
+          s.beginPath();
+          s.arc(p.x - off, p.y, 1.35, 0, Math.PI * 2);
+          s.arc(p.x + off, p.y + 1, 1.35, 0, Math.PI * 2);
+          s.fill();
+        }
+        s.restore();
+
+        // Bright glossy eyes with tiny gold iris gleam
+        const headP = pts[3];
+        for (const side of [-1, 1]) {
+          s.fillStyle = "#040D20";
+          s.beginPath();
+          s.arc(headP.x + side * 4.4, headP.y + 1.5, 2.1, 0, Math.PI * 2);
+          s.fill();
+          s.fillStyle = "#F2D882";
+          s.beginPath();
+          s.arc(headP.x + side * 4.6, headP.y + 1.9, 0.85, 0, Math.PI * 2);
+          s.fill();
+        }
+
+        return spr;
+      };
+
+      const crystalDark = [0, 1, 2, 3, 4, 5].map((v) => createCrystalSprite(v, false));
+      const crystalLight = [0, 1, 2, 3, 4, 5].map((v) => createCrystalSprite(v, true));
+      const orbDark = [
+        createBokehOrbSprite(0.65, false, false),
+        createBokehOrbSprite(0.46, false, false),
+        createBokehOrbSprite(0.28, false, false),
+        createBokehOrbSprite(0.50, true, false),
+      ];
+      const orbLight = [
+        createBokehOrbSprite(0.65, false, true),
+        createBokehOrbSprite(0.46, false, true),
+        createBokehOrbSprite(0.28, false, true),
+        createBokehOrbSprite(0.50, true, true),
+      ];
+      const glintDark = [createGlintSprite(true, false), createGlintSprite(false, false)];
+      const glintLight = [createGlintSprite(true, true), createGlintSprite(false, true)];
+
+      const LIZARD_FRAMES = 8;
+      const lizardFrames = Array.from({ length: LIZARD_FRAMES }, (_, i) =>
+        createBlueLizardFrame((i / LIZARD_FRAMES) * Math.PI * 2)
+      );
+
+      // -------------------------------------------------------------------
+      // 3. MULTI-PLANE PARTICLE FIELD
+      // -------------------------------------------------------------------
+      const computeTargetCount = () => {
+        if (prefersReducedMotion) return 45;
+        const area = width * height;
+        return Math.max(75, Math.min(195, Math.round(area / 7200)));
+      };
+
+      const spawnParticle = (randomY = false) => {
+        const layerRoll = Math.random();
+        let layer = 1;
+        if (layerRoll < 0.42) layer = 0;
+        else if (layerRoll > 0.87) layer = 2;
+
+        let spriteDark;
+        let spriteLight;
+        let size;
+        let speedY;
+        let baseAlpha;
+        let swayAmp;
+        let rotSpeed;
+        let twinkle = false;
+
+        if (layer === 0) {
+          const r = Math.random();
+          if (r < 0.15) {
+            const idx = r < 0.08 ? 0 : 1;
+            spriteDark = glintDark[idx];
+            spriteLight = glintLight[idx];
+            twinkle = true;
+          } else {
+            const idx = r < 0.7 ? 0 : 3;
+            spriteDark = orbDark[idx];
+            spriteLight = orbLight[idx];
+          }
+          size = 5 + Math.random() * 6.5;
+          speedY = 17 + Math.random() * 18;
+          baseAlpha = 0.34 + Math.random() * 0.28;
+          swayAmp = 8 + Math.random() * 12;
+          rotSpeed = (Math.random() - 0.5) * 0.25;
+        } else if (layer === 1) {
+          const isCrystal = Math.random() < 0.64;
+          if (isCrystal) {
+            const idx = Math.floor(Math.random() * crystalDark.length);
+            spriteDark = crystalDark[idx];
+            spriteLight = crystalLight[idx];
+            size = 17 + Math.random() * 14; // 17–31px crisp detailed filigree crystals
+            rotSpeed = (Math.random() - 0.5) * 0.55;
+            baseAlpha = 0.65 + Math.random() * 0.33;
+          } else if (Math.random() < 0.16) {
+            const idx = Math.random() < 0.65 ? 0 : 1;
+            spriteDark = glintDark[idx];
+            spriteLight = glintLight[idx];
+            size = 12 + Math.random() * 8;
+            rotSpeed = (Math.random() - 0.5) * 0.4;
+            baseAlpha = 0.5 + Math.random() * 0.35;
+            twinkle = true;
+          } else {
+            const idx = Math.random() < 0.75 ? 1 : 3;
+            spriteDark = orbDark[idx];
+            spriteLight = orbLight[idx];
+            size = 9 + Math.random() * 7;
+            rotSpeed = 0;
+            baseAlpha = 0.56 + Math.random() * 0.34;
+          }
+          speedY = 33 + Math.random() * 26;
+          swayAmp = 16 + Math.random() * 22;
+        } else {
+          const isCrystal = Math.random() < 0.34;
+          if (isCrystal) {
+            const idx = Math.floor(Math.random() * crystalDark.length);
+            spriteDark = crystalDark[idx];
+            spriteLight = crystalLight[idx];
+            size = 30 + Math.random() * 12;
+            baseAlpha = 0.34 + Math.random() * 0.18;
+          } else {
+            spriteDark = orbDark[2];
+            spriteLight = orbLight[2];
+            size = 26 + Math.random() * 18;
+            baseAlpha = 0.22 + Math.random() * 0.16;
+          }
+          speedY = 62 + Math.random() * 38;
+          swayAmp = 24 + Math.random() * 26;
+          rotSpeed = (Math.random() - 0.5) * 0.35;
+        }
+
+        const margin = 52;
+        return {
+          layer,
+          spriteDark,
+          spriteLight,
+          size,
+          x: Math.random() * (width + margin * 2) - margin,
+          y: randomY ? Math.random() * (height + margin) - margin : -size - Math.random() * 40,
+          speedY,
+          baseAlpha,
+          swayAmp,
+          swayFreq: 0.45 + Math.random() * 0.75,
+          phase: Math.random() * Math.PI * 2,
+          angle: Math.random() * Math.PI * 2,
+          rotSpeed,
+          twinkle,
+          twinklePhase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 1.8 + Math.random() * 2.2,
+          driftBias: (Math.random() - 0.42) * 10,
+        };
+      };
+
+      let particles = Array.from({ length: computeTargetCount() }, () => spawnParticle(true));
+
+      // -------------------------------------------------------------------
+      // 4. RARE CAPRI BLUE LIZARD SPAWNER (Easter Egg)
+      // -------------------------------------------------------------------
+      const lizards = [];
+      // First quick cameo ~1.2s after load, then every 16–28 seconds
+      let nextLizardAt = 1.2;
+
+      const spawnBlueLizard = () => {
+        const dir = Math.random() < 0.5 ? 1 : -1;
+        const size = 46 + Math.random() * 12; // ~46–58px canvas square (lizard ~36px body+tail)
+        lizards.push({
+          x: width * (0.18 + Math.random() * 0.64),
+          y: -size,
+          vx: dir * (28 + Math.random() * 26),
+          vy: 74 + Math.random() * 28,
+          size,
+          wigglePhase: Math.random() * Math.PI * 2,
+          wiggleSpeed: 7.5 + Math.random() * 2.5,
+          swayAmp: 22 + Math.random() * 14,
+          phase: Math.random() * Math.PI * 2,
+        });
+      };
+
+      window.addEventListener(
+        "resize",
+        () => {
+          const prevW = width || 1;
+          const prevH = height || 1;
+          resizeCanvas();
+          updateLightBands();
+          const scaleX = width / prevW;
+          const scaleY = height / prevH;
+          for (const p of particles) {
+            p.x *= scaleX;
+            p.y *= scaleY;
+          }
+          const target = computeTargetCount();
+          while (particles.length < target) particles.push(spawnParticle(true));
+          if (particles.length > target) particles.length = target;
+        },
+        { passive: true }
+      );
+
+      let pointerImpulse = 0;
+      let lastPointerX = null;
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          if (lastPointerX !== null) {
+            const dx = e.clientX - lastPointerX;
+            pointerImpulse = Math.max(-28, Math.min(28, pointerImpulse + dx * 0.12));
+          }
+          lastPointerX = e.clientX;
+        },
+        { passive: true }
+      );
+
+      let lastScrollY = window.scrollY;
+      let scrollImpulse = 0;
+      window.addEventListener(
+        "scroll",
+        () => {
+          const curY = window.scrollY;
+          const dy = curY - lastScrollY;
+          lastScrollY = curY;
+          scrollImpulse = Math.max(-90, Math.min(90, scrollImpulse - dy * 0.14));
+          updateLightBands();
+        },
+        { passive: true }
+      );
+
+      // -------------------------------------------------------------------
+      // 5. SILKY 60/120FPS RENDER LOOP
+      // -------------------------------------------------------------------
+      let lastTime = performance.now();
+      let elapsed = 0;
+
+      if (prefersReducedMotion) {
+        updateLightBands();
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          const spr = isOverLightSurface(p.y) ? p.spriteLight : p.spriteDark;
+          ctx.globalAlpha = p.baseAlpha * 0.85;
+          ctx.drawImage(spr, p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        }
+        return;
+      }
+
+      const tick = (now) => {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        elapsed += dt;
+
+        const decay = Math.exp(-3.4 * dt);
+        pointerImpulse *= decay;
+        scrollImpulse *= Math.exp(-6.5 * dt);
+
+        const globalWind =
+          Math.sin(elapsed * 0.22) * 10 +
+          Math.sin(elapsed * 0.57 + 1.1) * 4.5 +
+          pointerImpulse;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const margin = 56;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const depthFactor = p.layer === 0 ? 0.45 : p.layer === 1 ? 0.95 : 1.45;
+
+          p.y += p.speedY * dt + scrollImpulse * depthFactor * dt;
+          const flutter =
+            Math.sin(elapsed * p.swayFreq + p.phase) * p.swayAmp +
+            Math.cos(elapsed * (p.swayFreq * 0.53) + p.phase) * (p.swayAmp * 0.35);
+          p.x += (p.driftBias + globalWind * depthFactor + flutter * 0.55) * dt;
+          p.angle += p.rotSpeed * dt;
+
+          if (p.y > height + margin) {
+            particles[i] = spawnParticle(false);
+            continue;
+          } else if (p.y < -margin - p.size) {
+            p.y = height + p.size;
+          }
+          if (p.x > width + margin) p.x = -margin;
+          else if (p.x < -margin) p.x = width + margin;
+
+          let alpha = p.baseAlpha;
+          if (p.twinkle) {
+            alpha *= 0.48 + 0.52 * (0.5 + 0.5 * Math.sin(elapsed * p.twinkleSpeed + p.twinklePhase));
+          }
+
+          const spr = isOverLightSurface(p.y) ? p.spriteLight : p.spriteDark;
+          ctx.globalAlpha = alpha;
+          const half = p.size / 2;
+
+          if (p.rotSpeed !== 0) {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.drawImage(spr, -half, -half, p.size, p.size);
+            ctx.restore();
+          } else {
+            ctx.drawImage(spr, p.x - half, p.y - half, p.size, p.size);
+          }
+        }
+
+        // Easter egg Capri Blue Lizard updates ("di tanto in tanto")
+        if (elapsed >= nextLizardAt && lizards.length < 1) {
+          spawnBlueLizard();
+          nextLizardAt = elapsed + 16 + Math.random() * 12;
+        }
+
+        for (let i = lizards.length - 1; i >= 0; i--) {
+          const lz = lizards[i];
+          lz.wigglePhase += lz.wiggleSpeed * dt;
+          const swayVx = Math.cos(elapsed * 1.4 + lz.phase) * lz.swayAmp;
+          const totalVx = lz.vx + swayVx + globalWind * 0.4;
+          const totalVy = lz.vy + scrollImpulse * 0.9 * dt;
+
+          lz.x += totalVx * dt;
+          lz.y += lz.vy * dt + scrollImpulse * 0.9 * dt;
+
+          if (lz.y > height + lz.size + 40) {
+            lizards.splice(i, 1);
+            continue;
+          }
+
+          // Align lizard head (+Y in sprite coords) along her gliding trajectory
+          const heading = Math.atan2(-totalVx, lz.vy);
+          const frameIdx =
+            Math.floor(((lz.wigglePhase % (Math.PI * 2)) / (Math.PI * 2)) * LIZARD_FRAMES) %
+            LIZARD_FRAMES;
+          const spr = lizardFrames[(frameIdx + LIZARD_FRAMES) % LIZARD_FRAMES];
+
+          ctx.globalAlpha = 0.95;
+          ctx.save();
+          ctx.translate(lz.x, lz.y);
+          ctx.rotate(heading);
+          ctx.drawImage(spr, -lz.size / 2, -lz.size / 2, lz.size, lz.size);
+          ctx.restore();
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(tick);
+      };
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          lastTime = performance.now();
+          updateLightBands();
+        }
+      });
+
+      requestAnimationFrame(tick);
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initSnowfall, { once: true });
+    } else {
+      initSnowfall();
+    }
+  })();
+</script>
